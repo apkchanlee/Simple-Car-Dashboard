@@ -1,10 +1,6 @@
-<div align="center">
-
 # Simple Car Dashboard
 
 ** HMI Cluster Launcher Dashboard **
-
-</div>
 
 ## 🛠️ Build & Run Instructions
 
