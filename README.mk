@@ -32,6 +32,6 @@ There is no currently limitations in this project, but the application directly 
 
 ### Test Execution Steps
 
-1. On opened project, goto the file HomePageUnitTest or BottomNavigationBarUnitTest 
-2. On HomePageUnitTest, press the play icon near the Test annoted method displaysPositiveSpeed() to execute the unit testing. This will test the value not less than 0 and greater than 199.
-3. On BottomNavigationBarUnitTest, press the play icon near the Test annoted method textColorChangeTest() to execute the unit testing. This will test the both text and its color changes
+- Step 1. On opened project, goto the file HomePageUnitTest or BottomNavigationBarUnitTest 
+- Step 2. On HomePageUnitTest, press the play icon near the Test annoted method displaysPositiveSpeed() to execute the unit testing. This will test the value not less than 0 and greater than 199.
+- Step 3. On BottomNavigationBarUnitTest, press the play icon near the Test annoted method textColorChangeTest() to execute the unit testing. This will test the both text and its color changes
