@@ -16,8 +16,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,21 +82,38 @@ fun BottomNavigationBar(
 
         Spacer(modifier = Modifier.width(15.dp))
 
-        Button(
-            shape = RoundedCornerShape(20.dp),
-            onClick = { }
-        ) {
-
-            Image(painter = painterResource(R.drawable.ic_engine),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(if (vehicleData.motorOn) green else light_gray))
-
-            Spacer(modifier = Modifier.width(5.dp))
-
-            Text(text = if (vehicleData.motorOn) "ON" else "OFF", color = if (vehicleData.motorOn) green else light_gray, fontSize = 16.sp)
-        }
+        MotorOnOffButton(vehicleData.motorOn)
 
         Spacer(modifier = Modifier.width(15.dp))
+    }
+}
+
+
+val TextColorKey = SemanticsPropertyKey<Color>("TextColor")
+var SemanticsPropertyReceiver.textColor by TextColorKey
+
+@Composable
+fun MotorOnOffButton(motorOn : Boolean) {
+
+    val textColor = if (motorOn) green else light_gray
+
+    Button(
+        shape = RoundedCornerShape(20.dp),
+        onClick = { }
+    ) {
+
+        Image(painter = painterResource(R.drawable.ic_engine),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(textColor))
+
+        Spacer(modifier = Modifier.width(5.dp))
+
+        Text(text = if (motorOn) "ON" else "OFF",
+            color = textColor,
+            fontSize = 16.sp,
+            modifier = Modifier.semantics {
+                this.textColor = textColor
+            })
     }
 }
 

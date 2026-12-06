@@ -46,14 +46,19 @@ fun HomePage(
             contentAlignment = Alignment.Center
         ) {
 
-            Text(text = if(vehicleData.speed < 0) "0" else vehicleData.speed.toString(),
-                color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Center,
-                fontSize = 50.sp
-            )
+            Speedometer(vehicleData.speed)
         }
     }
 
+}
+
+@Composable
+fun Speedometer(speed: Int) {
+    Text(text = if(speed < 0) "0" else speed.toString(),
+        color = MaterialTheme.colorScheme.onBackground,
+        textAlign = TextAlign.Center,
+        fontSize = 50.sp
+    )
 }
 
 @Preview(device = "spec:parent=pixel_5,orientation=landscape", showBackground = true, backgroundColor = 0xFF000000)
