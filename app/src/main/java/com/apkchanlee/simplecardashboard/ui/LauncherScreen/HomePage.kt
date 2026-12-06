@@ -54,7 +54,7 @@ fun HomePage(
 
 @Composable
 fun Speedometer(speed: Int) {
-    Text(text = if(speed < 0) "0" else speed.toString(),
+    Text(text = if(speed < 0) "0" else if(speed < 200) speed.toString() else "199",
         color = MaterialTheme.colorScheme.onBackground,
         textAlign = TextAlign.Center,
         fontSize = 50.sp

@@ -32,12 +32,18 @@ class HomePageUnitTest {
 
     @Test
     fun displaysPositiveSpeed() {
-        val mockData = VehicleData(status = "Driving", speed = -20)
+        val mockData = VehicleData(status = "Driving", speed = -43)
 
         composeTestRule.setContent {
             Speedometer(mockData.speed)
         }
 
-        composeTestRule.onNodeWithText("0").assertIsDisplayed()
+        if(mockData.speed < 0) {
+            composeTestRule.onNodeWithText("0").assertIsDisplayed()
+        } else if(mockData.speed < 200) {
+            composeTestRule.onNodeWithText(mockData.speed.toString()).assertIsDisplayed()
+        } else {
+            composeTestRule.onNodeWithText("199").assertIsDisplayed()
+        }
     }
 }

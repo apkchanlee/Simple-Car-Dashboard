@@ -9,6 +9,7 @@ import com.apkchanlee.simplecardashboard.data.VehicleData
 import com.apkchanlee.simplecardashboard.ui.BottomNavigationBar.MotorOnOffButton
 import com.apkchanlee.simplecardashboard.ui.BottomNavigationBar.TextColorKey
 import com.apkchanlee.simplecardashboard.ui.theme.green
+import com.apkchanlee.simplecardashboard.ui.theme.light_gray
 import org.junit.Test
 
 import org.junit.Assert.*
@@ -37,7 +38,8 @@ class BottomNavigationBarUnitTest {
             MotorOnOffButton(mockData.motorOn)
         }
 
-        composeTestRule.onNodeWithText("ON", useUnmergedTree = true).assertIsDisplayed()
-            .assert(SemanticsMatcher.expectValue(TextColorKey, green))
+        composeTestRule.onNodeWithText(if(mockData.motorOn) "ON" else "OFF", useUnmergedTree = true)
+            .assertIsDisplayed()
+            .assert(SemanticsMatcher.expectValue(TextColorKey, if(mockData.motorOn) green else light_gray))
     }
 }
